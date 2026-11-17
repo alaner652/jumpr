@@ -12,22 +12,22 @@ pub fn home() -> Result<PathBuf> {
     }
 }
 
-/// `$DEVPROXY_CONFIG`, else `$XDG_CONFIG_HOME/devproxy/config.toml`,
-/// else `~/.config/devproxy/config.toml`.
+/// `$JUMPR_CONFIG`, else `$XDG_CONFIG_HOME/jumpr/config.toml`,
+/// else `~/.config/jumpr/config.toml`.
 pub fn config_file() -> Result<PathBuf> {
-    if let Some(p) = env::var_os("DEVPROXY_CONFIG").filter(|p| !p.is_empty()) {
+    if let Some(p) = env::var_os("JUMPR_CONFIG").filter(|p| !p.is_empty()) {
         return Ok(PathBuf::from(p));
     }
     let base = match env::var_os("XDG_CONFIG_HOME") {
         Some(x) if !x.is_empty() => PathBuf::from(x),
         _ => home()?.join(".config"),
     };
-    Ok(base.join("devproxy").join("config.toml"))
+    Ok(base.join("jumpr").join("config.toml"))
 }
 
 /// Directory holding the OpenSSH control sockets.
 pub fn run_dir() -> Result<PathBuf> {
-    Ok(home()?.join(".devproxy").join("run"))
+    Ok(home()?.join(".jumpr").join("run"))
 }
 
 /// Creates the run directory (mode 0700) if needed and tightens its mode.

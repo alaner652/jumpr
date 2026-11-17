@@ -1,4 +1,4 @@
-# Copy to ~/.config/devproxy/config.toml and edit.
+# Copy to ~/.config/jumpr/config.toml and edit.
 
 [hosts.work]
 ssh_host = "work-jump"   # user@host, or a Host alias from ~/.ssh/config

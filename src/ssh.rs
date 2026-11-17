@@ -9,9 +9,9 @@ use crate::config::BIND_ADDR;
 use crate::error::{Error, Result};
 use crate::sshroute::INNER_ENV;
 
-/// `$DEVPROXY_SSH` overrides the ssh binary (used for testing).
+/// `$JUMPR_SSH` overrides the ssh binary (used for testing).
 pub fn program() -> OsString {
-    std::env::var_os("DEVPROXY_SSH")
+    std::env::var_os("JUMPR_SSH")
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| "ssh".into())
 }
@@ -80,7 +80,7 @@ fn spawn_error(e: io::Error) -> Error {
     }
 }
 
-/// Every ssh DevProxy runs is marked so the user's ssh config does not
+/// Every ssh jumpr runs is marked so the user's ssh config does not
 /// route it back through a tunnel.
 fn command(argv: &[OsString]) -> Command {
     let mut c = Command::new(program());

@@ -1,6 +1,6 @@
 //! Tunnel lifecycle on top of an OpenSSH ControlMaster. The control socket
 //! is the only state: no PID files, no daemon, and only the ssh master that
-//! DevProxy started is ever told to exit.
+//! jumpr started is ever told to exit.
 
 use std::fs;
 use std::io::{self, Read, Write};
@@ -295,7 +295,7 @@ mod tests {
 
     #[test]
     fn remove_stale_refuses_regular_files() {
-        let dir = std::env::temp_dir().join(format!("devproxy-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("jumpr-test-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         let f = dir.join("x.sock");
         fs::write(&f, b"").unwrap();

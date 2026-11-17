@@ -11,7 +11,7 @@ use crate::tunnel::{self, Check, StartOutcome, State, StopOutcome};
 
 #[derive(Parser)]
 #[command(
-    name = "devproxy",
+    name = "jumpr",
     version,
     about = "SOCKS5 proxies through SSH jump hosts, using the system OpenSSH"
 )]
@@ -75,7 +75,7 @@ pub fn run() -> i32 {
     match execute(cli.command) {
         Ok(code) => code,
         Err(e) => {
-            eprintln!("devproxy: {e}");
+            eprintln!("jumpr: {e}");
             1
         }
     }
@@ -177,7 +177,7 @@ fn execute(command: Command) -> Result<i32> {
         } => {
             let profile = browser::remove(b)?;
             println!(
-                "{}: removed devproxy settings from {}",
+                "{}: removed jumpr settings from {}",
                 b.label(),
                 profile.display()
             );

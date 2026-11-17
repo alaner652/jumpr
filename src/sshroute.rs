@@ -3,14 +3,14 @@
 //! Setup appends a marked block to the end of ~/.ssh/config:
 //!
 //! ```text
-//! Match exec "'<devproxy>' ssh-route"
-//!     ProxyCommand '<devproxy>' ssh-connect %h %p
+//! Match exec "'<jumpr>' ssh-route"
+//!     ProxyCommand '<jumpr>' ssh-connect %h %p
 //! ```
 //!
 //! `ssh-route` succeeds only while a tunnel runs, so without one ssh behaves
 //! exactly as before. Being last, the block never overrides a ProxyJump or
-//! ProxyCommand the user set (ssh keeps the first value it reads). DevProxy's
-//! own ssh runs with `DEVPROXY_INNER` set so the tunnel never routes itself.
+//! ProxyCommand the user set (ssh keeps the first value it reads). jumpr's
+//! own ssh runs with `JUMPR_INNER` set so the tunnel never routes itself.
 
 use std::env;
 use std::fs;
@@ -26,11 +26,11 @@ use crate::error::{Error, Result};
 use crate::managed::{self, read_or_empty};
 use crate::{paths, tunnel};
 
-/// Set on every ssh DevProxy runs; `ssh-route` declines when it is present.
-pub const INNER_ENV: &str = "DEVPROXY_INNER";
+/// Set on every ssh jumpr runs; `ssh-route` declines when it is present.
+pub const INNER_ENV: &str = "JUMPR_INNER";
 
-const BEGIN: &str = "# BEGIN devproxy (managed block, remove with: devproxy ssh remove)";
-const END: &str = "# END devproxy";
+const BEGIN: &str = "# BEGIN jumpr (managed block, remove with: jumpr ssh remove)";
+const END: &str = "# END jumpr";
 
 /// Port of the first running tunnel (by name): its control socket exists
 /// and its SOCKS port accepts connections. Spawns no ssh, so it stays fast
@@ -164,7 +164,7 @@ fn ssh_config_path() -> Result<PathBuf> {
 fn block(exe: &str) -> Result<String> {
     if exe.contains(['\'', '%', '\n', '"']) {
         return Err(Error::new(format!(
-            "cannot use devproxy from this path in ssh config: {exe}"
+            "cannot use jumpr from this path in ssh config: {exe}"
         )));
     }
     Ok(format!(
@@ -178,7 +178,7 @@ fn block(exe: &str) -> Result<String> {
 pub fn setup() -> Result<PathBuf> {
     let exe = env::current_exe()
         .and_then(fs::canonicalize)
-        .map_err(|e| Error::new(format!("cannot find the devproxy binary: {e}")))?;
+        .map_err(|e| Error::new(format!("cannot find the jumpr binary: {e}")))?;
     let block = block(&exe.to_string_lossy())?;
     let path = ssh_config_path()?;
     if let Some(dir) = path.parent() {
@@ -253,10 +253,10 @@ mod tests {
 
     #[test]
     fn block_quotes_path_and_rejects_unsafe_ones() {
-        let b = block("/Users/me/.cargo/bin/devproxy").unwrap();
-        assert!(b.contains("Match exec \"'/Users/me/.cargo/bin/devproxy' ssh-route\"\n"));
-        assert!(b.contains("    ProxyCommand '/Users/me/.cargo/bin/devproxy' ssh-connect %h %p\n"));
-        assert!(block("/a'b/devproxy").is_err());
-        assert!(block("/a%b/devproxy").is_err());
+        let b = block("/Users/me/.cargo/bin/jumpr").unwrap();
+        assert!(b.contains("Match exec \"'/Users/me/.cargo/bin/jumpr' ssh-route\"\n"));
+        assert!(b.contains("    ProxyCommand '/Users/me/.cargo/bin/jumpr' ssh-connect %h %p\n"));
+        assert!(block("/a'b/jumpr").is_err());
+        assert!(block("/a%b/jumpr").is_err());
     }
 }

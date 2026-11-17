@@ -1,4 +1,4 @@
-//! Helpers for files DevProxy edits but does not own (browser user.js,
+//! Helpers for files jumpr edits but does not own (browser user.js,
 //! ~/.ssh/config): a marked block that can be replaced or removed, and
 //! writes that never leave a half-written file.
 
@@ -52,7 +52,7 @@ pub fn write_atomic(path: &Path, text: &str, new_mode: u32) -> Result<()> {
         .map(|m| m.permissions().mode() & 0o7777)
         .unwrap_or(new_mode);
     let mut tmp_name = target.file_name().unwrap_or_default().to_os_string();
-    tmp_name.push(".devproxy-tmp");
+    tmp_name.push(".jumpr-tmp");
     let tmp = target.with_file_name(tmp_name);
 
     let fail = |e: io::Error| Error::new(format!("cannot write {}: {e}", target.display()));
@@ -91,7 +91,7 @@ mod tests {
 
     #[test]
     fn write_atomic_keeps_mode_and_follows_symlink() {
-        let dir = std::env::temp_dir().join(format!("devproxy-managed-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("jumpr-managed-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let real = dir.join("real");

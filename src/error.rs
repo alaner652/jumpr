@@ -1,6 +1,6 @@
 use std::fmt;
 
-/// A user-facing error message. DevProxy has no recovery paths that need
+/// A user-facing error message. jumpr has no recovery paths that need
 /// to match on error kinds, so a message is all it carries.
 #[derive(Debug)]
 pub struct Error(String);

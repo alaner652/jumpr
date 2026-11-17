@@ -1,5 +1,5 @@
 [package]
-name = "devproxy"
+name = "jumpr"
 version = "0.1.0"
 edition = "2021"
 description = "SOCKS5 proxies through SSH jump hosts, using the system OpenSSH"
