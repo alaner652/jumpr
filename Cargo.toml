@@ -1,0 +1,15 @@
+[package]
+name = "devproxy"
+version = "0.1.0"
+edition = "2021"
+description = "SOCKS5 proxies through SSH jump hosts, using the system OpenSSH"
+
+[dependencies]
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
