@@ -1,0 +1,5 @@
+# Copy to ~/.config/jumpr/config.toml and edit.
+
+[hosts.imt]
+ssh_host = "imt@120.102.62.157"   # user@host, or a Host alias from ~/.ssh/config
+socks_port = 1080        # 1024-65535, unique per host; bound on 127.0.0.1
