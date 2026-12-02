@@ -19,6 +19,15 @@ signals processes it did not start. ssh runs from an argv list, never a
 shell string. Host key checking and authentication are left entirely to
 ssh and `~/.ssh/config`; jumpr stores no passwords or keys.
 
+## Install
+
+```
+cargo build --release      # the binary is target/release/jumpr
+cargo install --path .     # or put it on your PATH
+```
+
+Needs a Rust toolchain (`mise.toml` pins stable) and OpenSSH.
+
 ## Usage
 
 ```
@@ -46,6 +55,22 @@ profile's `user.js` that selects that PAC file, resolves DNS through the
 proxy and retries a refused proxy after 5 seconds. The browser then uses a
 tunnel while one runs and connects directly once it stops, with no restart.
 If several hosts are configured, the first running one (by name) wins.
+
+## Safari and other apps (macOS system proxy)
+
+Safari and most macOS apps follow the system SOCKS proxy, not a PAC file in a
+browser profile:
+
+```
+scripts/safari-proxy.sh start [host] [network-service]   # network-service defaults to Wi-Fi
+scripts/safari-proxy.sh stop  [host] [network-service]
+```
+
+`start` starts the tunnel and points that network service's SOCKS proxy at
+it; `stop` turns the proxy off and stops the tunnel. It asks for sudo
+(`networksetup`), refuses to touch a SOCKS proxy that someone else set, and
+uses the release binary and `config.toml` of this checkout. While it is on,
+everything on that network service goes through the tunnel.
 
 ## Your own ssh (ssh, scp, git)
 
